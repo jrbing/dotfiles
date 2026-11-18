@@ -80,8 +80,8 @@ inline = '''
 function _macos_path() {
     typeset -gU path
     path=(
-        $path
         /opt/{homebrew,local}/{,s}bin(N-/)
+        $path
     )
 }
 zsh-defer _macos_path
