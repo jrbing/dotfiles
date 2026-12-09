@@ -7,7 +7,7 @@ disable = ["tlmgr", "node", "gem", "containers", "github_cli_extensions", "pnpm"
 assume_yes = true
 
 # Do not ask to retry failed steps (default: false)
-no_retry = true
+ask_retry = false
 
 # Cleanup temporary or old files
 cleanup = true
