@@ -214,6 +214,8 @@ EOF
 
     unset DOTFILES_EMAIL
     export DOTFILES_SYSTEM=server
+    # macOS always renders as client, so pin a non-darwin OS to exercise the prompt.
+    export DOTFILES_OS=linux
     printf '' | run_chezmoi >/dev/null
     [[ "$(<"${CHEZMOI_TEST_CONFIG}")" == *'email: ""'* ]]
     [[ "$(<"${CHEZMOI_TEST_CONFIG}")" == *'system: "server"'* ]]
