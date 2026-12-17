@@ -7,6 +7,8 @@
 #  Aliases  #
 #############
 
+alias ls='ls --color=auto'
+
 #alias todos="ack --nogroup '(TODO|FIX(ME)?):'"
 #alias rpi_ip="arp -a | grep b8:27:eb | grep -Eo '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}'"
 #alias java_ls='/usr/libexec/java_home -V'
@@ -43,3 +45,6 @@
   #alias opencode='reattach-to-user-namespace opencode'
 #fi
 
+
+## Claude Code
+alias claude='claude --worktree'

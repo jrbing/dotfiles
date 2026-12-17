@@ -16,17 +16,17 @@ render() {
     [[ "$output" == *$'\ncodex = "latest"'* ]]
     [[ "$output" == *$'\nopencode = "latest"'* ]]
     [[ "$output" == *$'\nminimum_release_age = "7d"'* ]]
-    [[ "$output" == *'minimum_release_age_excludes = ["claude", "codex"]'* ]]
+    [[ "$output" == *'minimum_release_age_excludes = ["claude", "codex", "topgrade", "opencode"]'* ]]
 }
 
-@test "server Mise config omits the Claude and Codex CLIs" {
+@test "server Mise config omits the Claude, Codex, and OpenCode CLIs" {
     export DOTFILES_SYSTEM=server
     run render home/dot_config/mise/config.toml.tmpl
 
     [ "$status" -eq 0 ]
     [[ "$output" != *'claude = '* ]]
     [[ "$output" != *'codex = '* ]]
-    [[ "$output" == *$'\nopencode = "latest"'* ]]
+    [[ "$output" != *'opencode = '* ]]
 }
 
 @test "server applies exclude the shared and per-agent directories" {

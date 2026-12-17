@@ -140,7 +140,8 @@ EOF
     install_sudo_stub
     export HOME="${BATS_TEST_TMPDIR}/home"
     /bin/mkdir -p "${HOME}/.local/bin"
-    /bin/touch "${HOME}/.local/bin/mise" "${HOME}/.local/bin/starship"
+    : >"${HOME}/.local/bin/mise"
+    : >"${HOME}/.local/bin/starship"
     /bin/chmod +x "${HOME}/.local/bin/mise"
     PATH="${HOME}/.local/bin:${PATH}"
     export PATH
@@ -193,7 +194,7 @@ EOF
     install_sudo_stub
     export HOME="${BATS_TEST_TMPDIR}/home"
     /bin/mkdir -p "${HOME}/.local/bin"
-    /bin/touch "${HOME}/.local/bin/mise"
+    : >"${HOME}/.local/bin/mise"
     for package in busybox cmake git gpg htop iproute2 iputils-ping mise unzip vim wget zsh; do
         /bin/ln -s "${TRUE}" "${TEST_BIN}/${package}"
     done

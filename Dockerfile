@@ -20,7 +20,9 @@ RUN apt-get update && \
     ca-certificates \
     zsh
 
-RUN groupadd --gid $USER_GID $USERNAME \
+# Ubuntu 23.04+ ships an "ubuntu" user on UID/GID 1000; free it for $USERNAME.
+RUN (userdel -r ubuntu 2>/dev/null || true) \
+    && groupadd --gid $USER_GID $USERNAME \
     && useradd --uid $USER_UID --gid $USER_GID -m $USERNAME -G sudo -s /bin/bash \
     && echo "$USERNAME:$USERNAME" | sudo chpasswd \
     && echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
