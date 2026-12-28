@@ -14,10 +14,11 @@ readonly ROOT_DIR="$(cd "${BATS_TEST_DIRNAME}/.." && pwd)"
     grep -Eq '^[[:space:]]*mise exec ' "${ROOT_DIR}/install/common/agent-skills.sh"
     grep -q '$(mise activate bash)' "${ROOT_DIR}/home/dot_bashrc"
 
-    for package in gh go kubernetes-cli node opencode starship topgrade; do
+    for package in direnv gh go kubernetes-cli node opencode starship topgrade; do
         ! grep -Eq "^[[:space:]]*${package}$" "${ROOT_DIR}/install/macos/common/misc.sh"
     done
 
+    grep -q '^direnv = ' "${ROOT_DIR}/home/dot_config/mise/config.toml.tmpl"
     grep -q '^go = ' "${ROOT_DIR}/home/dot_config/mise/config.toml.tmpl"
     grep -q '^node = ' "${ROOT_DIR}/home/dot_config/mise/config.toml.tmpl"
     grep -q '^kubectl = ' "${ROOT_DIR}/home/dot_config/mise/config.toml.tmpl"

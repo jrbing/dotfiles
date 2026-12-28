@@ -48,3 +48,25 @@ alias ls='ls --color=auto'
 
 ## Claude Code
 alias claude='claude --worktree'
+
+###############
+#  Functions  #
+###############
+
+# Use the per-project SSH config when direnv sets SSH_CONFIG
+ssh() {
+  if [[ -n $SSH_CONFIG ]]; then
+    command ssh -F "$SSH_CONFIG" "$@"
+  else
+    command ssh "$@"
+  fi
+}
+
+# `function` keyword: `scp() {` fails to parse in zsh if scp is already an alias
+function scp {
+  if [[ -n $SSH_CONFIG ]]; then
+    command scp -F "$SSH_CONFIG" "$@"
+  else
+    command scp "$@"
+  fi
+}

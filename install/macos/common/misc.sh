@@ -23,7 +23,6 @@ readonly BREW_PACKAGES=(
 	clipper
 	cmake
 	colima
-	direnv
 	docker
 	docker-buildx
 	eza

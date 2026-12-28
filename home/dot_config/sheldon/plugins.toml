@@ -123,6 +123,14 @@ use = [
     'plugins/bun/bun.plugin.zsh'
 ]
 
+# Must follow oh-my-zsh: its mise plugin puts direnv on PATH, and sheldon sorts `use` entries
+[plugins.direnv]
+inline = '''
+if [[ $commands[direnv] ]]; then
+    eval "$(direnv hook zsh)"
+fi
+'''
+
 # bd
 [plugins.bd]
 github = 'Tarrasch/zsh-bd'
